@@ -3,3 +3,7 @@
 Here text.
 
 ### Another header
+
+Link to environment:
+
+[[Link Text|nameofwikipage]]
