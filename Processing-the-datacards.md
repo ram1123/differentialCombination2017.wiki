@@ -28,7 +28,7 @@ python test.py --renumber_processes_hzz_pth_smH
 ```
 
 All the output files should have already been present in the the `suppliedInput` directory.
-You can check whether any changes were made to the files by running these commands---there shouldn't have been any.
+You can check whether any changes were made to the files by running these commands--there shouldn't have been any.
 
 The renaming commands for the other datacards are:
 
@@ -38,3 +38,29 @@ python test.py --rename_processes_hgg_ptjet
 python test.py --rename_processes_hgg_rapidity
 python test.py --rename_processes_hgg_INC
 ```
+
+
+## Adding an xH nuisance parameter
+
+When fitting only a ggH-signal to data, one must take into account that other production modes are included in the data as well.
+In order to do this, the xH processes are fixed to their SM expectation, but it is then necessary to include a nuisance parameter related to the uncertainty on the SM expectation.
+The code to do this is contained in the function `add_xH_nuisance_parameter` in `datacard_preprocessing.py`.
+
+As an example, consider:
+
+`python test.py --add_xH_nuisance_parameter_to_ggH_card --combination`
+
+which adds a line to `combination_pth_ggH_Mar01.txt` and yields `combination_pth_ggH_Mar01_xHNuisPar.txt`.
+
+
+## Combining cards
+
+Combining the datacards is based on the `combineCards.py` script contained in the combine tool.
+The following command creates a new combined datacard, using *only the hgg and hzz channels*:
+
+`python test.py --combine_pth_smH --combination`
+
+You can compare the output you get from that with `suppliedInput/combination_pth_smH_Mar13.txt`.
+The order of some lines may change, but other than that the content should match.
+
+
