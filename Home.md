@@ -6,4 +6,4 @@ Here text.
 
 Link to environment:
 
-[[Link Text|nameofwikipage]]
+[[Link Text|Setting up the environment]]
