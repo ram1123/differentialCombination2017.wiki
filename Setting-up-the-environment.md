@@ -12,7 +12,6 @@ The [CombineHarvester](https://github.com/cms-analysis/CombineHarvester) tool is
 On other platforms than the PSI T3, these modifications are unimportant.
 
 
-
 ## Setting up
 
 On the PSI T3, the following is typically included in ones `.bashrc`:
@@ -43,4 +42,8 @@ cd test
 git clone git@github.com:tklijnsma/differentialCombination2017.git
 ```
 
+This script assumes you clone via `ssh`. I would recommend forking all the repositories linked here and replace the URLs in this script accordingly.
+
+Note that some hardcoded paths in the code expect the package to be contained in the `/test` directory, although they could easily be modified.
 And once all the code is in place, simply run `scram b`.
+The rest of the TWiki assumes you will be working from the `$CMSSW_BASE/src/HiggsAnalysis/CombinedLimit/test` directory.
