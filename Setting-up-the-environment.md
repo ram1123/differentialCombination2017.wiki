@@ -1,23 +1,45 @@
 ## Introduction
 
 The code base was developed fully in CMSSW_7_4_7, ROOT version 6.02/05.
-bla
-bla
+It uses slightly modified versions of the [[combine][https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit]] tool and the [[CombineHarvester][https://github.com/cms-analysis/CombineHarvester]] tool, which are available as forked versions (see below).
+The main analysis code is contained in this repository.
+Inputs and results are made available via other channels.
+
+The [[combine][https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit]] tool is modified to be able to compute the correlation matrix, and to scan specific points of a 2D grid.
+The used version of combine is rather old, and for future work, it is recommended to upgrade to a newer version.
+
+The [[CombineHarvester][https://github.com/cms-analysis/CombineHarvester]] tool is modified only very slightly in order to be able to deal with the `qsub` job submission command on the PSI T3.
+On other platforms than the PSI T3, these modifications are unimportant.
 
 
 
 ## Setting up
 
+On the PSI T3, the following is typically included in ones `.bashrc`:
 
-```cmsrel CMSSW_7_4_7
+```export VO_CMS_SW_DIR=/cvmfs/cms.cern.ch/
+source /cvmfs/cms.cern.ch/cmsset_default.sh
+source /swshare/psit3/etc/profile.d/cms_ui_env.sh
+```
+
+A typical setup in order to run the code base could look as follows:
+
+```
+# Setting up CMSSW
+cmsrel CMSSW_7_4_7
 cd CMSSW_7_4_7/src
 cmsenv
 
+# Clone the modified repositories of CombineHarvester and Combine
 git clone git@github.com:tklijnsma/CombineHarvester.git
 
 git clone git@github.com:tklijnsma/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
 cd HiggsAnalysis/CombinedLimit
 git checkout forDifferentials2017
 
+# Clone the main differentials code in the /test directory
 cd test
-git clone git@github.com:tklijnsma/differentialCombination2017.git```
+git clone git@github.com:tklijnsma/differentialCombination2017.git
+```
+
+And once all the code is in place, simply run `scram b`.
