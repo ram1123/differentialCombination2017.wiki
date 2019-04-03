@@ -78,8 +78,7 @@ python test.py --ptjet_t2ws --hzz
 ```
 
 Once again, `LatestPaths.py` contains paths to the workspaces used for HIG-17-028.
-
-
+The actual files are supplied in the `/out` directory of the archived version of the analysis, `root://t3dcachedb.psi.ch//pnfs/psi.ch/cms/trivcat/store/user/tklijnsm/differentials-archive/differentialcombination-hig17028.tar.gz`.
 
 
 
@@ -97,9 +96,17 @@ In hindsight, I highly recommend doing the whole parametrization business on the
 
 ```
 
+Regardless, this was not what is done, and what follows is the instructions to reproduce the workspaces for HIG-17-028.
+The t2ws call will need a few input files, which must first be created. First, we need the theorists calculations (obviously), which requires some reformatting. Second we need the covariance matrix of the theory, which must be computed first.
+
+
 ## Creating readable theory files
 
 The theorists supply their calculations in rather arbitrary formats.
+The repository contains interpreters which parse the theorist calculations into a common format which can be used in the `t2ws` model.
+
+### kb/kc variations
+
 The kb/kc variations are included in the input repository:
 
 ```
@@ -119,5 +126,95 @@ The final two numbers of the file name correspond to the values of `kappac` and 
 
 The actual cross section calculation per pt bin per variation is given in the file.
 The theorists instruct us that the column titled `matched xs` is their final calculation (you can safely ignore the other columns in these files).
+
+The quark-induced variations were calculated using other values for the bottom quark mass than the gluon induced contributions, and thus cannot be summed directly.
+Instead one has to first transform these; for more details see the analysis note.
+
+Creation of the formatted theory files is done via:
+
+```
+python test.py --make_theory_files_Yukawa
+```
+
+which creates files in `out/theories_(DATE)_yukawa_summed` that correspond to the final to-be-used files, formatted in a simple way.
+
+
+### kt/cg/kb variations
+
+kt/cg/kbkb/kc variations are included in the input repository:
+
+```
+ls suppliedInput/fromAgnieszka/
+HRes_SMEFT_May16  SMEFTscaling_May16  SMhpt_Dec05  ScaleVarNNLO_Jul17  ratio400800_Dec05
+```
+
+The structure of which files contain what is mostly historic and rather illogical; the files correspond to coupling variations/scale variations/the SM, and are split in terms of low pt (<400) and high pt (400-800) contributions.
+If you're interested, have a look at `differentials/theory/ctcg_interpreter.py`, which specifies exactly which file contains what.
+The cross sections in the files are multiplied by the hgg branching fractions; one has to divide by the hgg branching fraction to get the actual cross sections back.
+
+Run `python test.py --make_theory_ctcg_files` to create the theory files in `out/theories_(DATE)_tophighpt/`. This script contains all the necessary details, such as merging the low pt and high pt, fixing the problem with the hgg branching fraction, etc.
+
+
+
+## Creating the correlation matrix and bin-to-bin uncertainties
+
+The scripts necessary to compute the correlation matrices is contained in `scalecorrelationmatrices.py`.
+For the kt/cg/kb variations, run:
+
+```
+python test.py --top_scalecorrelations --writefiles
+```
+
+which should create `out/scalecorrelations_(DATE)_tophighpt/corrmat_tophighpt_tophighpt.txt` and 
+`out/scalecorrelations_(DATE)_tophighpt/errors_tophighpt_tophighpt.txt`.
+These files can then be used in the t2ws call.
+
+Likewise, for the kb/kc variations, run `python test.py --yukawa_scalecorrelations --writefiles`, which creates `out/scalecorrelations_(DATE)_yukawa/corrmat_yukawa_yukawa.txt` and `out/scalecorrelations_(DATE)_yukawa/errors_yukawa_yukawa.txt`.
+
+
+
+## The t2ws calls
+
+For kb/kc, assuming coupling-dependent branching ratios, use:
+
+```
+python test.py --t2ws_Yukawa_NOTscalingbbH_couplingdependentBRs
+```
+
+(automatically assumes the combination, supply `--hgg` or `--hzz` for the individual channels).
+The compiled t2ws call should look somewhat like:
+
+```
+text2workspace.py
+    suppliedInput/Yukawa_combination_pth_ggH_Mar08_xHNuisPar.txt
+    -o /work/tklijnsm/differentialCombination2017/v6_clean1/CMSSW_7_4_7/src/HiggsAnalysis/CombinedLimit/test/differentialCombination2017/out/workspaces_Apr03/combination_Yukawa_reweighted_couplingdependentBRs.root
+    -P physicsModels.CouplingModel:couplingModel
+    --PO 'higgsMassRange=123,127'
+    --PO linearTerms=True
+    --PO splitggH=True
+    --PO binBoundaries=0.0,15.0,30.0,45.0,80.0,120.0
+    --PO SM=[kappab=1.0,kappac=1.0,file=out/theories_Mar09_yukawa_summed/yukawa_summed_kappab_1_kappac_1_muR_1_muF_1_Q_1.txt]
+    --PO theory=[kappab=2.0,kappac=1.0,file=out/theories_Mar09_yukawa_summed/yukawa_summed_kappab_2_kappac_1_muR_1_muF_1_Q_1.txt]
+    --PO theory=[kappab=2.0,kappac=-10.0,file=out/theories_Mar09_yukawa_summed/yukawa_summed_kappab_2_kappac_m10_muR_1_muF_1_Q_1.txt]
+    --PO theory=[kappab=-2.0,kappac=-5.0,file=out/theories_Mar09_yukawa_summed/yukawa_summed_kappab_m2_kappac_m5_muR_1_muF_1_Q_1.txt]
+    --PO theory=[kappab=-1.0,kappac=-10.0,file=out/theories_Mar09_yukawa_summed/yukawa_summed_kappab_m1_kappac_m10_muR_1_muF_1_Q_1.txt]
+    --PO theory=[kappab=-1.0,kappac=-5.0,file=out/theories_Mar09_yukawa_summed/yukawa_summed_kappab_m1_kappac_m5_muR_1_muF_1_Q_1.txt]
+    --PO theory=[kappab=0.0,kappac=1.0,file=out/theories_Mar09_yukawa_summed/yukawa_summed_kappab_0_kappac_1_muR_1_muF_1_Q_1.txt]
+    --PO theory=[kappab=1.0,kappac=10.0,file=out/theories_Mar09_yukawa_summed/yukawa_summed_kappab_1_kappac_10_muR_1_muF_1_Q_1.txt]
+    --PO SMXS_of_input_ws=12.158274514,12.6947320234,8.0889999211,9.15091631806,3.78165937525
+    --PO correlationMatrix=out/scalecorrelations_Mar09/corrMat_yukawa.txt
+    --PO theoryUncertainties=out/scalecorrelations_Mar09/errors_yukawa.txt
+    --PO BRs_kappa_dependent=True
+```
+
+In some more detail:
+
+* `--PO SM=[kappab=1.0,kappac=1.0,file=out/theories_Mar09_yukawa_summed/yukawa_summed_kappab_1_kappac_1_muR_1_muF_1_Q_1.txt]` is used to point to what the SM cross sections are according to the theorist calculation.
+* `--PO theory=[kappab=2.0,kappac=-10.0,file=out/theories_Mar09_yukawa_summed/yukawa_summed_kappab_2_kappac_m10_muR_1_muF_1_Q_1.txt]` refer to the particular coupling variations.
+* `--PO SMXS_of_input_ws=12.158274514,12.6947320234,8.0889999211,9.15091631806,3.78165937525` should contain the SM cross sections that were used to make the datacard. These will probably not be the same as the theorists calculation, and the model will include reweighting factors. These particular numbers were calculated by Vittorio, and should correspond to the NNLOPS cross section.
+* `--PO linearTerms=True` means the parametrization also includes linear terms in kb and kc, effectively taking into account the interference with kt (but also fixing kt to 1.0).
+* `--PO splitggH=True` tells the model to scale only processes ggH_PTH_XXX_YYY with the parametrization (which is the correct thing to do, the parametrization covers only ggH, so xH should be fixed and and a systematic uncertainty should be associated with it). The model expects processes to follow the naming convention ggH_PTH_XXX_YYY.
+* `--PO binBoundaries=0.0,15.0,30.0,45.0,80.0,120.0` is the binning of the measurement, up to 120.0 (because after 120.0 the kb/kc calculations are not available).
+* `--PO correlationMatrix=path/to/corrMat_yukawa.txt` and `--PO theoryUncertainties=path/to/errors_yukawa.txt` are, clearly, paths to the errors and correlation matrix.
 
 
