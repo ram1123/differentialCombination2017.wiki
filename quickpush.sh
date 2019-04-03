@@ -1,0 +1,1 @@
+git commit -a -m "quickpush" && git push
