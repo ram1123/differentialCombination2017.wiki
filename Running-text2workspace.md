@@ -93,10 +93,16 @@ The philosophy of the code was to implement the parametrization in the `HiggsAna
 In hindsight, I highly recommend doing the whole parametrization business on the python side, and simply import the final expressions only in the model; e.g. something like:
 
 ```
-
+text2workspace.py
+    datacard.txt
+    -o out.root
+    -P someGenericModel
+    --PO 'expr: parametrization_0_15= 0.141*kb*kb + 0.853*kb*kc + ....'
 ```
 
-Regardless, this was not what is done, and what follows is the instructions to reproduce the workspaces for HIG-17-028.
+(where `someGenericModel` will support the `expr:` syntax, which has to be built).
+
+Regardless, this was not what was done, and what follows is the instructions to reproduce the workspaces for HIG-17-028.
 The t2ws call will need a few input files, which must first be created. First, we need the theorists calculations (obviously), which requires some reformatting. Second we need the covariance matrix of the theory, which must be computed first.
 
 
@@ -174,6 +180,8 @@ Likewise, for the kb/kc variations, run `python test.py --yukawa_scalecorrelatio
 
 
 ## The t2ws calls
+
+The relevant scripts are contained in `top_t2ws.py` and `yukawa_t2ws.py`.
 
 For kb/kc, assuming coupling-dependent branching ratios, use:
 
@@ -253,3 +261,7 @@ python test.py --t2ws_TopCtCb_scalingbbHttH_floatingBRs_constrainedbbZZ --hgg
 python test.py --t2ws_TopCtCb_scalingbbHttH_couplingdependentBRs --hzz
 python test.py --t2ws_TopCtCb_scalingbbHttH_floatingBRs_constrainedbbZZ --hzz
 ```
+
+The outputs one can find in e.g. `out/workspaces_(DATE)/combination_Yukawa_reweighted_couplingdependentBRs.root`.
+Once again, `LatestPaths.py` contains paths to the workspaces used for HIG-17-028, and the actual files are supplied in the `/out` directory of the archived version of the analysis, `root://t3dcachedb.psi.ch//pnfs/psi.ch/cms/trivcat/store/user/tklijnsm/differentials-archive/differentialcombination-hig17028.tar.gz`.
+
