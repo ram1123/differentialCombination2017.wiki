@@ -87,7 +87,37 @@ Once again, `LatestPaths.py` contains paths to the workspaces used for HIG-17-02
 # T2WS for interpretations
 
 In this case, the `.root` output will need to contain the full parametric form of the coupling variations calculated by the theorists.
+The yield parameters introduced before will instead have to be the parametrization, and the parameters of interest in the fit will be the couplings.
+The implementation is contained in `physicsModels/CouplingModel.py`.
+Disclaimer: This piece of the code is messy.
+The philosophy of the code was to implement the parametrization in the `HiggsAnalysis.CombinedLimit.PhysicsModel` class that other `t2ws` models use, but throughout the development of the model it became clear that this way of constructing the model is not as flexible as one might wish.
+In hindsight, I highly recommend doing the whole parametrization business on the python side, and simply import the final expressions only in the model; e.g. something like:
 
+```
 
+```
+
+## Creating readable theory files
+
+The theorists supply their calculations in rather arbitrary formats.
+The kb/kc variations are included in the input repository:
+
+```
+ls suppliedInput/fromPier/
+13tev-pth_quarkInduced_Aug04  histograms_ggH_May17
+```
+
+The calculations were split into quark-induced contributions (i.e. bbH, ttH, etc.) and gluon-induced contributions (i.e. ggH).
+The gluon introduced contributions look e.g. as follows:
+
+```
+H125-LHC13-R04-MSbar-xmur025-xmuf025_-1_-10-xQ050-NNLO+NNLLmult.-1_-10.res
+```
+
+The part `xmur025` means the renormalization scale mu_R was set to 0.5 times its central value; likewise, `050` refers to the central scale, and `100` to twice the central scale, and `xmuf` refers to the factorization scale and `xQ` refers to the resummation scale.
+The final two numbers of the file name correspond to the values of `kappac` and `kappab`, respectively, i.e. -1 and -10 in this particular example.
+
+The actual cross section calculation per pt bin per variation is given in the file.
+The theorists instruct us that the column titled `matched xs` is their final calculation (you can safely ignore the other columns in these files).
 
 
