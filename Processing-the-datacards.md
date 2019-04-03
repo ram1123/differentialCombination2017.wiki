@@ -51,6 +51,7 @@ As an example, consider:
 `python test.py --add_xH_nuisance_parameter_to_ggH_card --combination`
 
 which adds a line to `combination_pth_ggH_Mar01.txt` and yields `combination_pth_ggH_Mar01_xHNuisPar.txt`.
+The difference is only an additional line at the bottom of the datacard, assigning a 2.07% uncertainty on all the xH processes.
 
 
 ## Combining cards
@@ -63,4 +64,20 @@ The following command creates a new combined datacard, using *only the hgg and h
 You can compare the output you get from that with `suppliedInput/combination_pth_smH_Mar13.txt`.
 The order of some lines may change, but other than that the content should match.
 
+For the ggH/xH processes split, do:
 
+`python test.py --combine_pth_ggH --combination`
+
+And the create the cards with hbb included, do:
+
+```
+python test.py --combine_pth_smH --combWithHbb
+python test.py --combine_pth_ggH --combWithHbb
+```
+
+for the ggH/xH processes split, do not forget to assign the xH uncertainty nuisance parameter.
+
+
+## Cards used for HIG-17-028
+
+The module `LatestPaths.py` contains the paths to all the datacards used for the analysis in HIG-17-028.
