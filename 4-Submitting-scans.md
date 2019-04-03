@@ -192,7 +192,7 @@ For example, the first job looks like:
 
 ```
 combineTool.py
-    <output of fast scan>.root
+    <output of bestfit>.root
     -n _SCAN_combination_Yukawa_reweighted_couplingdependentBRs_0
     -M MultiDimFit
     -m 125.0
@@ -221,7 +221,7 @@ Rather than repeating the whole scan, it is more efficient to resubmit these job
 
 The commands above also create 'jobmanager' files, which is a small tool I used to email myself whenever my jobs are finished. You can safely ignore any comments that are related to this.
 
-
+Once again, `LatestPaths.py` contains paths to the scans used for HIG-17-028, and the actual files are supplied in the `/out` directory of the archived version of the analysis, `root://t3dcachedb.psi.ch//pnfs/psi.ch/cms/trivcat/store/user/tklijnsm/differentials-archive/differentialcombination-hig17028.tar.gz`.
 
 
 
