@@ -181,7 +181,7 @@ For kb/kc, assuming coupling-dependent branching ratios, use:
 python test.py --t2ws_Yukawa_NOTscalingbbH_couplingdependentBRs
 ```
 
-(automatically assumes the combination, supply `--hgg` or `--hzz` for the individual channels).
+(automatically assumes the combination, supply `--hgg` or `--hzz` for the individual channels). You can safely ignore the `NOTscalingbbH` substring.
 The compiled t2ws call should look somewhat like:
 
 ```
@@ -218,3 +218,38 @@ In some more detail:
 * `--PO correlationMatrix=path/to/corrMat_yukawa.txt` and `--PO theoryUncertainties=path/to/errors_yukawa.txt` are, clearly, paths to the errors and correlation matrix.
 
 
+The full set of commands to create all the necessary workspaces are now listed. Warning; running any of these that contain the hgg datacard can take about 5 minutes to complete.
+
+kb/kc:
+
+```
+python test.py --t2ws_Yukawa_NOTscalingbbH_couplingdependentBRs
+python test.py --t2ws_Yukawa_NOTscalingbbH_floatingBRs
+python test.py --t2ws_Yukawa_NOTscalingbbH_couplingdependentBRs --hgg
+python test.py --t2ws_Yukawa_NOTscalingbbH_floatingBRs --hgg
+python test.py --t2ws_Yukawa_NOTscalingbbH_couplingdependentBRs --hzz
+python test.py --t2ws_Yukawa_NOTscalingbbH_floatingBRs --hzz
+```
+
+kt/cg:
+
+```
+python test.py --t2ws_Top_scalingttH_couplingdependentBRs --combWithHbb
+python test.py --t2ws_Top_scalingttH_floatingBRs_constrainedbbZZ --combWithHbb
+python test.py --t2ws_Top_scalingttH_couplingdependentBRs --hgg
+python test.py --t2ws_Top_scalingttH_floatingBRs_constrainedbbZZ --hgg
+python test.py --t2ws_Top_scalingttH_couplingdependentBRs --hzz
+python test.py --t2ws_Top_scalingttH_floatingBRs_constrainedbbZZ --hzz
+```
+
+kt/kb:
+
+
+```
+python test.py --t2ws_TopCtCb_scalingbbHttH_couplingdependentBRs --combWithHbb
+python test.py --t2ws_TopCtCb_scalingbbHttH_floatingBRs_constrainedbbZZ --combWithHbb
+python test.py --t2ws_TopCtCb_scalingbbHttH_couplingdependentBRs --hgg
+python test.py --t2ws_TopCtCb_scalingbbHttH_floatingBRs_constrainedbbZZ --hgg
+python test.py --t2ws_TopCtCb_scalingbbHttH_couplingdependentBRs --hzz
+python test.py --t2ws_TopCtCb_scalingbbHttH_floatingBRs_constrainedbbZZ --hzz
+```
