@@ -7,7 +7,7 @@ This means that for the differential cross sections, one must submit one scan pe
 
 Using the output `.root` workspaces from the previous section, one can submit scans using e.g.:
 
-```
+```bash
 python test.py --pth_ggH_scan --test --combWithHbb
 ```
 
@@ -17,7 +17,7 @@ It is not fun waiting multiple days for a scan to be done, only to find out you 
 
 The example command above first performs a global best fit, profiling all yield parameters:
 
-```
+```bash
 combine
     /work/tklijnsm/differentialCombination2017/v6_clean1/CMSSW_7_4_7/src/HiggsAnalysis/CombinedLimit/test/differentialCombination2017/out/workspaces_May17/ws_pth_ggH_combWithHbb.root
     -n _POSTFIT_ws_pth_ggH_combWithHbb
@@ -43,7 +43,7 @@ This command is run on the UI, as it is just one scan.
 
 Once the bestfit is done, the program proceeds with the scans per bin. For example, the scan of the first pt bin looks as follows:
 
-```
+```bash
 combineTool.py
     out/Scan_Apr03_pth_ggH_combWithHbb/postfit_and_fastscan/higgsCombine_POSTFIT_ws_pth_ggH_combWithHbb.MultiDimFit.mH125.root
     -n _SCAN_bPOI_r_ggH_PTH_0_15_ePOI_ws_pth_ggH_combWithHbb
@@ -59,7 +59,7 @@ combineTool.py
     --saveInactivePOI 1
     --floatOtherPOIs=1
     -v -1
-    --job-mode psi --task-name _SCAN_bPOI_r_ggH_PTH_0_15_ePOI_ws_pth_ggH_combWithHbb --sub-opts='-q short.q' 
+    --job-mode psi --task-name _SCAN_bPOI_r_ggH_PTH_0_15_ePOI_ws_pth_ggH_combWithHbb --sub-opts='-q short.q'
     -P r_ggH_PTH_0_15
     --setPhysicsModelParameterRanges r_ggH_PTH_0_15=-1.0,6.0:r_ggH_PTH_200_350=-1.0,6.0:r_ggH_PTH_15_30=-1.0,6.0:r_ggH_PTH_GT600=-10.0,10.0:r_ggH_PTH_350_600=-10.0,10.0:r_ggH_PTH_120_200=-1.0,6.0:r_ggH_PTH_80_120=-1.0,6.0:r_ggH_PTH_45_80=-1.0,6.0:r_ggH_PTH_30_45=-1.0,6.0:qcdeff=0.001,8.0:r1p0=0.0,8.0:r2p0=0.0,8.0:r3p0=0.0,8.0:r0p1=0.0,8.0:r1p1=0.0,8.0:r2p1=0.0,8.0:r3p1=0.0,8.0
     --algo=grid
@@ -78,7 +78,7 @@ Note that some of the `combine` flags may be unnecessary - some were shamelessly
 
 The full set of commands to repeat all the scans are:
 
-```
+```bash
 python test.py --pth_smH_scan --test --hgg
 python test.py --pth_smH_scan --test --hzz
 python test.py --pth_smH_scan --test --hbb
@@ -112,7 +112,7 @@ Once again, `LatestPaths.py` contains paths to the scans used for HIG-17-028, an
 
 The relevant scripts are in `yukawa_scans.py` and `top_scans.py`. The relevant commands are for kb/kc:
 
-```
+```bash
 python test.py --scan_yukawa_NONscalingbbH_floatingBRs --hgg --test
 python test.py --scan_yukawa_NONscalingbbH_couplingdependentBRs --hgg --test
 python test.py --scan_yukawa_NONscalingbbH_floatingBRs --hzz --test
@@ -123,7 +123,7 @@ python test.py --scan_yukawa_NONscalingbbH_couplingdependentBRs --combination --
 
 and for kt/cg/kb:
 
-```
+```bash
 python test.py --scan_top_scalingttH_floatingBRs_constrainedbbZZ --hgg --test
 python test.py --scan_top_scalingttH_couplingdependentBRs --hgg --test
 python test.py --scan_top_scalingttH_floatingBRs_constrainedbbZZ --hzz --test
@@ -144,7 +144,7 @@ Once again, add `--asimov` to the command to run the expected.
 
 Taking `python test.py --scan_yukawa_NONscalingbbH_couplingdependentBRs --combination --test` as an example, the first command that is ran is:
 
-```
+```bash
 combine
     /work/tklijnsm/differentialCombination2017/v6_clean1/CMSSW_7_4_7/src/HiggsAnalysis/CombinedLimit/test/differentialCombination2017/out/workspaces_May30/combination_Yukawa_reweighted_couplingdependentBRs.root
     -n _POSTFIT_combination_Yukawa_reweighted_couplingdependentBRs
@@ -164,7 +164,7 @@ combine
 which once again creates the bestfit, and runs simply on the UI.
 The next command is:
 
-```
+```bash
 combine
     <output of bestfit>.root
     -n _FASTSCAN_combination_Yukawa_reweighted_couplingdependentBRs
@@ -190,7 +190,7 @@ If the likelihood of this fast scan is extremely unlikely, it will be excluded f
 The program then proceeds to create individual jobs based on the fast scan.
 For example, the first job looks like:
 
-```
+```bash
 combineTool.py
     <output of bestfit>.root
     -n _SCAN_combination_Yukawa_reweighted_couplingdependentBRs_0
@@ -202,7 +202,7 @@ combineTool.py
     --saveInactivePOI 1
     --floatOtherPOIs=1
     --doPoints 0,1,2,3,4
-    --job-mode psi --task-name _SCAN_combination_Yukawa_reweighted_couplingdependentBRs_0 --sub-opts='-q short.q' 
+    --job-mode psi --task-name _SCAN_combination_Yukawa_reweighted_couplingdependentBRs_0 --sub-opts='-q short.q'
     -P kappab -P kappac
     --setPhysicsModelParameterRanges kappab=-2.0,2.0:kappac=-8.0,8.0
     --algo=grid

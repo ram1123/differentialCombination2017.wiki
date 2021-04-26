@@ -3,7 +3,7 @@
 The relevant scripts can be found in `differentials_plots.py`
 The plotting commands are:
 
-```
+```bash
 python test.py --pth_smH_plot
 python test.py --pth_ggH_plot
 python test.py --njets_plot
@@ -21,14 +21,14 @@ The plotting scripts have become quite messy due to continuously changing requir
 The relevant scripts can be found in `top_plots.py` and `yukawa_plots.py`.
 The plotting commands are, for kb/kc:
 
-```
+```bash
 python test.py --multicont_Yukawa_NONscalingbbH_floatingBRs
 python test.py --multicont_Yukawa_NONscalingbbH_couplingdependentBRs
 ```
 
 and for kt/cg/kb:
 
-```
+```bash
 python test.py --multicont_Top_scalingttH_couplingdependentBRs
 python test.py --multicont_Top_scalingttH_floatingBRs_constrainedbbZZ
 python test.py --multicont_ktkb_scalingbbHttH_couplingdependentBRs

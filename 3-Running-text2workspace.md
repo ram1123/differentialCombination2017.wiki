@@ -3,11 +3,13 @@
 The module `differentials_scans.py` contains a bunch of scripts to generate the `.root` workspaces from the `.txt` datacards.
 For example:
 
-`python test.py --pth_ggH_t2ws --combination`
+```bash
+python test.py --pth_ggH_t2ws --combination
+```
 
 compiles a call to t2ws that looks as follows:
 
-```
+```bash
 text2workspace.py
     suppliedInput/combination_pth_ggH_Mar01_xHNuisPar.txt
     -o /work/tklijnsm/differentialCombination2017/v6_clean1/CMSSW_7_4_7/src/HiggsAnalysis/CombinedLimit/test/differentialCombination2017/out/workspaces_Apr03/ws_pth_ggH_combination.root
@@ -30,7 +32,7 @@ The yield parameter is the quantity which is, in the end, measured.
 In the case of hzz, the maps need to look a little bit different, since multiple reconstructed-level bins need to be scaled with the same yield parameter.
 Running `python test.py --pth_ggH_t2ws --hzz` yields:
 
-```
+```bash
 text2workspace.py
     suppliedInput/fromDavid/PTH_Jan24_newBinning/ggH/hzz4l_comb_13TeV_xs_processesRenumbered_xHNuisPar.txt
     -o /work/tklijnsm/differentialCombination2017/v6_clean1/CMSSW_7_4_7/src/HiggsAnalysis/CombinedLimit/test/differentialCombination2017/out/workspaces_Apr03/ws_pth_ggH_hzz.root
@@ -51,7 +53,7 @@ Multiple gen-level processes are then scaled with the same yield parameters. Thi
 
 The commands to generate the workspaces for the differential spectra are:
 
-```
+```bash
 python test.py --pth_ggH_t2ws --combination
 python test.py --pth_ggH_t2ws --combWithHbb
 python test.py --pth_ggH_t2ws --hgg
@@ -92,7 +94,7 @@ Disclaimer: This piece of the code is messy.
 The philosophy of the code was to implement the parametrization in the `HiggsAnalysis.CombinedLimit.PhysicsModel` class that other `t2ws` models use, but throughout the development of the model it became clear that this way of constructing the model is not as flexible as one might wish.
 In hindsight, I highly recommend doing the whole parametrization business on the python side, and simply import the final expressions only in the model; e.g. something like:
 
-```
+```bash
 text2workspace.py
     datacard.txt
     -o out.root
@@ -115,7 +117,7 @@ The repository contains interpreters which parse the theorist calculations into 
 
 The kb/kc variations are included in the input repository:
 
-```
+```bash
 ls suppliedInput/fromPier/
 13tev-pth_quarkInduced_Aug04  histograms_ggH_May17
 ```
@@ -123,7 +125,7 @@ ls suppliedInput/fromPier/
 The calculations were split into quark-induced contributions (i.e. bbH, ttH, etc.) and gluon-induced contributions (i.e. ggH).
 The gluon introduced contributions look e.g. as follows:
 
-```
+```bash
 H125-LHC13-R04-MSbar-xmur025-xmuf025_-1_-10-xQ050-NNLO+NNLLmult.-1_-10.res
 ```
 
@@ -138,7 +140,7 @@ Instead one has to first transform these; for more details see the analysis note
 
 Creation of the formatted theory files is done via:
 
-```
+```bash
 python test.py --make_theory_files_Yukawa
 ```
 
@@ -149,7 +151,7 @@ which creates files in `out/theories_(DATE)_yukawa_summed` that correspond to th
 
 kt/cg/kbkb/kc variations are included in the input repository:
 
-```
+```bash
 ls suppliedInput/fromAgnieszka/
 HRes_SMEFT_May16  SMEFTscaling_May16  SMhpt_Dec05  ScaleVarNNLO_Jul17  ratio400800_Dec05
 ```
@@ -167,11 +169,11 @@ Run `python test.py --make_theory_ctcg_files` to create the theory files in `out
 The scripts necessary to compute the correlation matrices is contained in `scalecorrelationmatrices.py`.
 For the kt/cg/kb variations, run:
 
-```
+```bash
 python test.py --top_scalecorrelations --writefiles
 ```
 
-which should create `out/scalecorrelations_(DATE)_tophighpt/corrmat_tophighpt_tophighpt.txt` and 
+which should create `out/scalecorrelations_(DATE)_tophighpt/corrmat_tophighpt_tophighpt.txt` and
 `out/scalecorrelations_(DATE)_tophighpt/errors_tophighpt_tophighpt.txt`.
 These files can then be used in the t2ws call.
 
@@ -185,14 +187,14 @@ The relevant scripts are contained in `top_t2ws.py` and `yukawa_t2ws.py`.
 
 For kb/kc, assuming coupling-dependent branching ratios, use:
 
-```
+```bash
 python test.py --t2ws_Yukawa_NOTscalingbbH_couplingdependentBRs
 ```
 
 (automatically assumes the combination, supply `--hgg` or `--hzz` for the individual channels). You can safely ignore the `NOTscalingbbH` substring.
 The compiled t2ws call should look somewhat like:
 
-```
+```bash
 text2workspace.py
     suppliedInput/Yukawa_combination_pth_ggH_Mar08_xHNuisPar.txt
     -o /work/tklijnsm/differentialCombination2017/v6_clean1/CMSSW_7_4_7/src/HiggsAnalysis/CombinedLimit/test/differentialCombination2017/out/workspaces_Apr03/combination_Yukawa_reweighted_couplingdependentBRs.root
@@ -230,7 +232,7 @@ The full set of commands to create all the necessary workspaces are now listed. 
 
 kb/kc:
 
-```
+```bash
 python test.py --t2ws_Yukawa_NOTscalingbbH_couplingdependentBRs
 python test.py --t2ws_Yukawa_NOTscalingbbH_floatingBRs
 python test.py --t2ws_Yukawa_NOTscalingbbH_couplingdependentBRs --hgg
@@ -241,7 +243,7 @@ python test.py --t2ws_Yukawa_NOTscalingbbH_floatingBRs --hzz
 
 kt/cg:
 
-```
+```bash
 python test.py --t2ws_Top_scalingttH_couplingdependentBRs --combWithHbb
 python test.py --t2ws_Top_scalingttH_floatingBRs_constrainedbbZZ --combWithHbb
 python test.py --t2ws_Top_scalingttH_couplingdependentBRs --hgg
@@ -253,7 +255,7 @@ python test.py --t2ws_Top_scalingttH_floatingBRs_constrainedbbZZ --hzz
 kt/kb:
 
 
-```
+```bash
 python test.py --t2ws_TopCtCb_scalingbbHttH_couplingdependentBRs --combWithHbb
 python test.py --t2ws_TopCtCb_scalingbbHttH_floatingBRs_constrainedbbZZ --combWithHbb
 python test.py --t2ws_TopCtCb_scalingbbHttH_couplingdependentBRs --hgg
