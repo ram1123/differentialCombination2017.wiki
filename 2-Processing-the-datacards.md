@@ -2,11 +2,12 @@
 
 All the input and processed `.txt` datacards are stored in a separate repository:
 
-`git clone git@github.com:tklijnsma/input-diffcomb-HIG17028.git suppliedInput`
+```bash
+git clone git@github.com:ram1123/input-diffcomb-HIG17028.git suppliedInput
+```
 
 The datacards contained in here are the ones used for the final results in HIG-17-028.
 The rest of this page concerns the necessary steps to recreate them.
-
 
 ## Preprocessing datacards
 
@@ -38,6 +39,7 @@ The renaming commands for the other datacards are:
 python test.py --rename_processes_hgg_njets
 python test.py --rename_processes_hgg_ptjet
 python test.py --rename_processes_hgg_rapidity
+python test.py --rename_processes_hgg_INC
 python test.py --rename_processes_hgg_INC
 ```
 

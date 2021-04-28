@@ -30,7 +30,12 @@ The maps indicate that all processes `ggH_PTH_*` will be scaled with a specific 
 The yield parameter is the quantity which is, in the end, measured.
 
 In the case of hzz, the maps need to look a little bit different, since multiple reconstructed-level bins need to be scaled with the same yield parameter.
-Running `python test.py --pth_ggH_t2ws --hzz` yields:
+Running
+
+```bash
+python test.py --pth_ggH_t2ws --hzz
+```
+yields:
 
 ```bash
 text2workspace.py
@@ -160,7 +165,12 @@ The structure of which files contain what is mostly historic and rather illogica
 If you're interested, have a look at `differentials/theory/ctcg_interpreter.py`, which specifies exactly which file contains what.
 The cross sections in the files are multiplied by the hgg branching fractions; one has to divide by the hgg branching fraction to get the actual cross sections back.
 
-Run `python test.py --make_theory_ctcg_files` to create the theory files in `out/theories_(DATE)_tophighpt/`. This script contains all the necessary details, such as merging the low pt and high pt, fixing the problem with the hgg branching fraction, etc.
+Run
+
+```bash
+python test.py --make_theory_ctcg_files
+```
+to create the theory files in `out/theories_(DATE)_tophighpt/`. This script contains all the necessary details, such as merging the low pt and high pt, fixing the problem with the hgg branching fraction, etc.
 
 
 
@@ -177,7 +187,12 @@ which should create `out/scalecorrelations_(DATE)_tophighpt/corrmat_tophighpt_to
 `out/scalecorrelations_(DATE)_tophighpt/errors_tophighpt_tophighpt.txt`.
 These files can then be used in the t2ws call.
 
-Likewise, for the kb/kc variations, run `python test.py --yukawa_scalecorrelations --writefiles`, which creates `out/scalecorrelations_(DATE)_yukawa/corrmat_yukawa_yukawa.txt` and `out/scalecorrelations_(DATE)_yukawa/errors_yukawa_yukawa.txt`.
+Likewise, for the kb/kc variations, run
+
+```bash
+python test.py --yukawa_scalecorrelations --writefiles
+```
+, which creates `out/scalecorrelations_(DATE)_yukawa/corrmat_yukawa_yukawa.txt` and `out/scalecorrelations_(DATE)_yukawa/errors_yukawa_yukawa.txt`.
 
 
 

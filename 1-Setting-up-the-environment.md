@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The code base was developed fully in CMSSW\_10\_2\_13, ROOT version 6.02/05.
+The code base was developed fully in CMSSW\_10\_2\_13, ROOT version 6.12/07.
 It uses slightly modified versions of the [combine](https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit) tool and the [CombineHarvester](https://github.com/cms-analysis/CombineHarvester) tool, which are available as forked versions (see below).
 The main analysis code is contained in this repository.
 Inputs and results are made available via other channels.
@@ -28,20 +28,20 @@ A typical setup in order to run the code base could look as follows:
 
 ```bash
 # Setting up CMSSW
-cmsrel CMSSW_7_4_7
-cd CMSSW_7_4_7/src
+cmsrel CMSSW_10_2_13
+cd CMSSW_10_2_13/src
 cmsenv
 
 # Clone the modified repositories of CombineHarvester and Combine
-git clone git@github.com:tklijnsma/CombineHarvester.git
+git clone git@github.com:ram1123/CombineHarvester.git -b DifferentialXS
 
-git clone git@github.com:tklijnsma/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
+git clone git@github.com:ram1123/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
 cd HiggsAnalysis/CombinedLimit
-git checkout forDifferentials2017
+git checkout DifferentialXS_dev2021
 
 # Clone the main differentials code in the /test directory
 cd test
-git clone git@github.com:tklijnsma/differentialCombination2017.git
+git clone git@github.com:ram1123/differentialCombination2017.git
 ```
 
 This script assumes you clone via `ssh`. I would recommend forking all the repositories linked here and replace the URLs in this script accordingly.
