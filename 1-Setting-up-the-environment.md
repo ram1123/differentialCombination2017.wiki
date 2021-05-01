@@ -42,6 +42,8 @@ git checkout DifferentialXS_dev2021
 # Clone the main differentials code in the /test directory
 cd test
 git clone git@github.com:ram1123/differentialCombination2017.git
+cd $CMSSW_BASE/src
+scramv1 b -j 8
 ```
 
 This script assumes you clone via `ssh`. I would recommend forking all the repositories linked here and replace the URLs in this script accordingly.

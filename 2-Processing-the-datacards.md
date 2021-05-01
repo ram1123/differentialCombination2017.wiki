@@ -3,6 +3,7 @@
 All the input and processed `.txt` datacards are stored in a separate repository:
 
 ```bash
+cd $CMSSW_BASE/src/HiggsAnalysis/CombinedLimit/test/differentialCombination2017
 git clone git@github.com:ram1123/input-diffcomb-HIG17028.git suppliedInput
 ```
 
